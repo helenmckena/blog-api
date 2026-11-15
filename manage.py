@@ -5,6 +5,11 @@ from decouple import config
 
 
 def main():
+    current_path = os.path.dirname(os.path.abspath(__file__))
+    apps_path = os.path.join(current_path, "apps")
+    if apps_path not in sys.path:
+        sys.path.insert(0, apps_path)
+
     env_id = config("BLOG_ENV_ID", default="local")
     os.environ.setdefault("DJANGO_SETTINGS_MODULE", f"settings.env.{env_id}")
     try:
